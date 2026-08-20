@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totem Autoatendimento - Hamburgueria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Totem de Autoatendimento</h1>
+
+        <!-- Formulário do Pedido -->
+        <form id="form-totem" class="card">
+            <h2>1. Escolha seu Sanduíche</h2>
+            <div class="campo">
+                <label for="sanduiche">Sanduíche:</label>
+                <select id="sanduiche" required>
+                    <option value="" disabled selected>Selecione um sanduíche</option>
+                    <option value="X-Burguer" data-preco="18.00">X-Burguer - R$ 18,00</option>
+                    <option value="X-Salada" data-preco="20.00">X-Salada - R$ 20,00</option>
+                    <option value="X-Bacon" data-preco="24.00">X-Bacon - R$ 24,00</option>
+                    <option value="X-Tudo" data-preco="28.00">X-Tudo - R$ 28,00</option>
+                </select>
+            </div>
+
+            <!-- Botão/Opção para abrir acompanhamentos -->
+            <button type="button" id="btn-mostrar-acompanhamentos" class="btn-secundario">
+                + Adicionar Acompanhamentos (R$ 2,00 cada)
+            </button>
+
+            <!-- Seção de Acompanhamentos (Oculta por padrão) -->
+            <div id="secao-acompanhamentos" class="card-sub oculto">
+                <h3>2. Escolha os Acompanhamentos (Máx. 5)</h3>
+                <p class="dica">R$ 2,00 por item selecionado</p>
+                
+                <div class="lista-checkboxes">
+                    <label><input type="checkbox" class="chk-acompanhamento" value="Maionese"> Maionese</label>
+                    <label><input type="checkbox" class="chk-acompanhamento" value="Carne"> Carne</label>
+                    <label><input type="checkbox" class="chk-acompanhamento" value="Queijo"> Queijo</label>
+                    <label><input type="checkbox" class="chk-acompanhamento" value="Bacon"> Bacon</label>
+                    <label><input type="checkbox" class="chk-acompanhamento" value="Salada"> Salada</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-principal">Finalizar Pedido</button>
+        </form>
+
+        <!-- Resumo do Pedido -->
+        <div id="painel-resumo" class="card relatorio oculto">
+            <h2>Resumo do Pedido</h2>
+            <div class="detalhes">
+                <p><span>Sanduíche:</span> <strong id="res-sanduiche">-</strong></p>
+                <p><span>Acompanhamentos:</span> <strong id="res-acompanhamentos">-</strong></p>
+                <p class="destaque"><span>Total a Pagar:</span> <strong id="res-total">R$ 0,00</strong></p>
+            </div>
+            <button type="button" id="btn-novo-pedido" class="btn-secundario">Novo Pedido</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
